@@ -16,17 +16,36 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Unfoldex — Instant Multi-Folder Preview for Windows File Explorer",
+  metadataBase: new URL("https://unfoldex.mauryakaran.com"),
+  title: "Unfoldex | Instant Multi-Folder Preview for Windows",
   description:
-    "Quick-Look for folders on Windows 10 & 11. Highlight multiple folders in File Explorer, use custom hotkey, and peek, traverse, and copy paths side-by-side.",
-  keywords: [
-    "Unfoldex",
-    "QuickLook for folders",
-    "Windows File Explorer folder preview",
-    "preview multiple folders Windows 11",
-    "Windows utility",
-    "Productivity",
-  ],
+    "Quick-Look for folders on Windows. Highlight multiple folders in File Explorer, hit a custom hotkey, and peek, traverse, and copy paths side-by-side.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Unfoldex | Instant Multi-Folder Preview for Windows",
+    description:
+      "Highlight multiple folders in Windows File Explorer and peek, traverse, and copy paths side-by-side.",
+    url: "https://unfoldex.mauryakaran.com",
+    siteName: "Unfoldex",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Unfoldex multi-folder preview overlay on Windows",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Unfoldex | Instant Multi-Folder Preview for Windows",
+    description:
+      "Quick-Look for folders on Windows File Explorer. Peek, traverse, and copy paths side-by-side.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
