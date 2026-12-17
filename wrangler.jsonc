@@ -1,0 +1,15 @@
+{
+  "name": "unfoldex",
+  "assets": {
+    "directory": "./out"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
