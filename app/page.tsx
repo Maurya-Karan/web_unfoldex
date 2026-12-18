@@ -120,7 +120,7 @@ useEffect(() => {
               </div>
 
               <a
-                href="https://github.com/Maurya-Karan/Unfoldex/releases/download/v0.2.0.0/Unfoldex_v0.2.0.0.zip"
+                href="https://github.com/Maurya-Karan/Unfoldex/releases/download/0.2.1.0/Unfoldex-Setup-0.2.1.0.exe"
                 className="w-full flex items-center justify-between gap-2 bg-[#facc15]  text-[#0f172a] border-[3px] border-[#0f172a] rounded-xl px-4 py-3 mb-3 font-bold text-sm sm:text-base shadow-[4px_4px_0px_#0f172a] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0f172a] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#0f172a] transition-all"
               >
                 <span>DOWNLOAD .ZIP</span> 
@@ -177,7 +177,7 @@ useEffect(() => {
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
                 onClick={() => setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length)}
-                className="order-2 lg:order-1 lg:col-span-5  border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-5 sm:p-4 flex flex-col justify-between gap-5 overflow-hidden cursor-pointer select-none"
+                className="order-2 lg:order-1 lg:col-span-5  border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-4 sm:p-0 flex flex-col justify-between overflow-hidden cursor-pointer select-none"
               >
                 <div className="relative w-full h-full min-h-70 flex-1 overflow-hidden">
                   {MEDIA_ITEMS.map((item, idx) => {
@@ -427,7 +427,7 @@ useEffect(() => {
 
       {/* Minimal Footer */}
       <footer className="pb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1">
-        <span>UNFOLDEX • PolyForm Noncommercial License 1.0.0</span>
+        <span>© 2026 Karan Maurya · Code licensed under <a className="cursor-external hover:font-bold hover:text-black" href="https://github.com/Maurya-Karan/Unfoldex/blob/main/LICENSE">(GPL-3.0-only)</a> </span>
         <span>Built by Karan Maurya</span>
       </footer>
     </main>
