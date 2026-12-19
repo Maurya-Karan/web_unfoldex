@@ -4,29 +4,29 @@ import React, { useEffect, useState } from "react";
 
 const MEDIA_ITEMS = [
   {
-    id: "demo",
-    label: "01 // DEMO.GIF",
+    id: "demo1",
+    label: "01 // Demo1",
     src: "/assets/ess1.png",
     alt: "Unfoldex live workflow demo — highlighting folders and pressing Ctrl+Shift+Space",
     caption: "Highlight folders → Ctrl + Shift + Space → Peek & copy → Esc.",
   },
   {
-    id: "grid",
-    label: "02 // MULTI_GRID.PNG",
+    id: "demo2",
+    label: "02 // Demo2",
     src: "/assets/ess2.png",
     alt: "Unfoldex side-by-side multi-folder preview grid on Windows",
-    caption: "Inspect multiple directories side-by-side without leaving your Explorer view.",
+    caption: "Click on folder text or on files to Copy the path",
   },
   {
     id: "demo3",
-    label: "01 // DEMO.GIF",
+    label: "03 // Demo3",
     src: "/assets/ess3.png",
     alt: "Unfoldex live workflow demo — highlighting folders and pressing Ctrl+Shift+Space",
-    caption: "Highlight folders → Ctrl + Shift + Space → Peek & copy → Esc.",
+    caption: "Use Tab to change Focus on folders.",
   },
   {
     id: "demo4",
-    label: "02 // MULTI_GRID.PNG",
+    label: "04 // Demo4",
     src: "/assets/ess4.png",
     alt: "Unfoldex side-by-side multi-folder preview grid on Windows",
     caption: "Inspect multiple directories side-by-side without leaving your Explorer view.",
@@ -48,7 +48,7 @@ const HOTKEYS = [
 
 export default function UnfoldexPage() {
   const [activeMedia, setActiveMedia] = useState(MEDIA_ITEMS[0]);
-  const [showSmartScreen, setShowSmartScreen] = useState(false);
+  const [showSmartScreen, setShowSmartScreen] = useState(true);
   const [copiedPath, setCopiedPath] = useState(false);
 
 const [activeIdx, setActiveIdx] = useState(0);
@@ -56,12 +56,11 @@ const [isPaused, setIsPaused] = useState(false);
 
 useEffect(() => {
   if (isPaused || MEDIA_ITEMS.length <= 1) return;
-  const timer = setInterval(() => {
+  const timer = setTimeout(() => {
     setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length);
   }, 4500);
-  return () => clearInterval(timer);
-}, [isPaused]);
-
+  return () => clearTimeout(timer);
+}, [isPaused, activeIdx]);
 
   const handleCopyConfig = () => {
     navigator.clipboard?.writeText("%AppData%\\Unfoldex\\config.json");
@@ -78,42 +77,53 @@ useEffect(() => {
         {/* TOP ROW: Wide Name & Description (Left) + Download Card (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* TOP LEFT: Name & Flow-First Description */}
-          <div className="lg:col-span-8 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-6 sm:p-8 flex flex-col justify-center">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <img className="w-12  object-cover" src={"/assets/appicon.png"}></img>
-              <h1 className="text-3xl sm:text-6xl font-bold tracking-tight text-[#0f172a] leading-none">
-                UNFOLD<span className="text-[#0867d2]">EX</span>.
-              </h1>
+          <div className="lg:col-span-8 bg-white border-4 border-[#0f172a] rounded-2xl shadow-[7px_7px_0px_#0f172a] p-6 sm:p-8 flex flex-col justify-center">
+
+            <div className="flex sm:flex-row lg:flex-nowrap flex-wrap items-start gap-20 justify-between ">
+
+              <div className="flex flex-row lg:items-baseline items-center gap-2">
+              <img className="lg:h-12 h-8  object-cover" src={"/assets/appicon.png"}></img>
+              <p className="flex text-3xl sm:text-6xl font-bold tracking-tight text-[#0f172a] leading-none">
+                UNFOLD<span className="text-[#0867d2]">EX</span>
+              </p>
+              </div>
               {/* <span className="text-xs sm:text-sm font-bold px-2.5 py-0.5 border-2 border-[#0f172a] bg-[#facc15] rounded-md">
                 WIN 10 / 11
               </span> */}
+              <div className="">
+              <h1 className="  text-base sm:text-xl font-semibold text-[#0f172a] lg:mt-1 lg:ml-3 lg:border-l-3  lg:pl-8 lg:border-[#facc15] ">
+
+              QuickLook for folders on Windows.  Native Go, Zero Electron, GPL-3.0.
+
+            </h1>
+            </div>
             </div>
 
             {/* Signature thick red bar matching parent domain */}
             <div className="h-2 w-11 bg-[#facc15] mt-3 mb-5" />
 
-            <p className="text-base sm:text-xl font-bold text-[#0f172a] leading-snug max-w-3xl">
-              Peek inside multiple folders without opening multiple windows
-            </p>
-            <p className="font-(family-name:--font-poppins) text-sm sm:text-base text-slate-700 mt-2.5 max-w-4xl leading-relaxed">
-              Highlight folders in File Explorer, press{" "}
+            <h2 className=" font-semibold text-sm sm:text-base text-slate-700 mt-2.5 max-w-4xl leading-relaxed">
+
+              Stop opening 5 File Explorer tabs just to find one file. Highlight folders, hit{" "}
               <kbd className="font-(family-name:--font-space-mono) text-xs font-bold bg-slate-100 border-2 border-[#0f172a] px-1.5 py-0.5 rounded">
                 Ctrl + Shift + Space
                 
               </kbd>
-              , inspect contents, grab paths, hit{" "}
+              (customizable)
+              , browse, open or copy paths, and hit {" "}
               <kbd className="font-(family-name:--font-space-mono) text-xs font-bold bg-slate-100 border-2 border-[#0f172a] px-1.5 py-0.5 rounded">
                 Esc
-              </kbd>
-              , and keep moving.
-            </p>
+              </kbd>{" "}
+               to vanish.
+
+            </h2>
           </div>
 
           {/* TOP RIGHT: Primary Download Card */}
-          <div className="lg:col-span-4 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] px-6 py-5 sm:px-7  flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white border-4 border-[#0f172a] rounded-2xl shadow-[7px_7px_0px_#0f172a] px-6 py-5 sm:px-7  flex flex-col justify-between">
             <div>
               <div className="inline-block mb-5">
-                <span className="text-xs sm:text-sm font-bold tracking-wider uppercase">
+                <span className="text-xs sm:text-base font-bold tracking-wider uppercase">
                   GET UNFOLDEX
                 </span>
                 <div className="h-1 bg-[#22c55e] mt-1" />
@@ -123,14 +133,14 @@ useEffect(() => {
                 href="https://github.com/Maurya-Karan/Unfoldex/releases/download/0.2.1.0/Unfoldex-Setup-0.2.1.0.exe"
                 className="w-full flex items-center justify-between gap-2 bg-[#facc15]  text-[#0f172a] border-[3px] border-[#0f172a] rounded-xl px-4 py-3 mb-3 font-bold text-sm sm:text-base shadow-[4px_4px_0px_#0f172a] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0f172a] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#0f172a] transition-all"
               >
-                <span>DOWNLOAD .ZIP</span> 
-                <span className="opacity-30"> WINDOWS</span>
+                <span>DOWNLOAD .EXE</span> 
+                <span className="opacity-40"> WINDOWS</span>
 
-                <span className="text-lg leading-none">↓</span>
+                <span className="text-lg leading-none ">↓</span>
               </a>
 
               <div className="mt-1 flex items-center justify-between text-[11px] sm:text-xs text-slate-600">
-                <span>Standalone • No installer</span>
+                <span>Installer • Open Source</span>
                 <a
                   href="https://github.com/Maurya-Karan/Unfoldex/releases"
                   target="_blank"
@@ -173,31 +183,117 @@ useEffect(() => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* BOTTOM LEFT: Features / Usefulness + System Specs */}
 
-             <div
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-                onClick={() => setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length)}
-                className="order-2 lg:order-1 lg:col-span-5  border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-4 sm:p-0 flex flex-col justify-between overflow-hidden cursor-pointer select-none"
-              >
-                <div className="relative w-full h-full min-h-70 flex-1 overflow-hidden">
-                  {MEDIA_ITEMS.map((item, idx) => {
-                    const isActive = idx === activeIdx;
-                    return (
-                      <img
-                        key={item.id}
-                        src={item.src}
-                        alt={item.alt}
-                        draggable={false}
-                        className={`absolute inset-0 w-full h-full object-contain transition-all duration-1000 ease-in-out ${
-                          isActive
-                            ? "opacity-100 scale-100 translate-y-0"
-                            : "opacity-0 scale-98 translate-y-2 pointer-events-none"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
+            <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") {
+                setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length);
+              } else if (e.key === "ArrowLeft") {
+                setActiveIdx(
+                  (prev) => (prev - 1 + MEDIA_ITEMS.length) % MEDIA_ITEMS.length
+                );
+              }
+            }}
+            tabIndex={0}
+            aria-label="Unfoldex preview gallery"
+            className="group order-2 lg:order-1 lg:col-span-5 bg-[#0d1522] border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] flex flex-col overflow-hidden select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]"
+          >
+            {/* Image Viewport */}
+            <div
+              onClick={() => setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length)}
+              className="relative w-full bg-white flex-1 min-h-72 overflow-hidden cursor-pointer"
+            >
+              {MEDIA_ITEMS.map((item, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <img
+                    key={item.id}
+                    src={item.src}
+                    alt={item.alt}
+                    draggable={false}
+                    className={`absolute inset-0 w-full h-full object-contain transition-all duration-500 ease-out ${
+                      isActive
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-98 pointer-events-none"
+                    }`}
+                  />
+                );
+              })}
+
+              {/* Slide Counter + Auto-Play / Paused Status */}
+              <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 bg-slate-800 text-white border-2 border-[#0f172a] rounded-lg px-2.5 py-1 text-[11px] font-bold tracking-wider shadow-[2px_2px_0px_#0f172a]">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isPaused ? "bg-[#facc15]" : "bg-[#22c55e] animate-pulse"
+                  }`}
+                />
+                <span>
+                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                  {String(MEDIA_ITEMS.length).padStart(2, "0")}
+                </span>
               </div>
+
+              {/* Prev / Next Buttons */}
+              <button
+                type="button"
+                aria-label="Previous preview"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveIdx(
+                    (prev) => (prev - 1 + MEDIA_ITEMS.length) % MEDIA_ITEMS.length
+                  );
+                }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-lg bg-white/95 text-[#0f172a] border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] font-bold text-lg leading-none opacity-85 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#facc15] transition-all cursor-pointer"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next preview"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveIdx((prev) => (prev + 1) % MEDIA_ITEMS.length);
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-lg bg-white/95 text-[#0f172a] border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] font-bold text-lg leading-none opacity-85 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#facc15] transition-all cursor-pointer"
+              >
+                ›
+              </button>
+            </div>
+
+            {/* Bottom Caption & Pill Indicators (Zero Overlap With Screenshots) */}
+            <div className="bg-slate-800 border-t-[3px] border-[#0f172a] px-4 py-3 flex items-center justify-between gap-3">
+              <p
+                title={MEDIA_ITEMS[activeIdx].caption}
+                className="font-(family-name:--font-poppins) text-xs text-slate-200 leading-snug truncate"
+              >
+                {MEDIA_ITEMS[activeIdx].caption}
+              </p>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {MEDIA_ITEMS.map((item, idx) => {
+                  const isActive = idx === activeIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-label={`View slide ${idx + 1}: ${item.label}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveIdx(idx);
+                      }}
+                      className={`h-2.5 rounded-full border border-[#0f172a] transition-all cursor-pointer ${
+                        isActive
+                          ? "w-6 bg-[#facc15]"
+                          : "w-2.5 bg-slate-500 hover:bg-slate-300"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </div>
 
 
 
@@ -206,9 +302,9 @@ useEffect(() => {
             {/* RIGHT MIDDLE: Dark Terminal Photos / GIFs Frame */}
             <div className="flex-1 -[0d1522] bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] overflow-hidden flex flex-col p-6  text-black">
 
-                          <div>
+             <div>
               <div className="inline-block mb-3">
-                <h2 className="text-base font-bold   tracking-wider uppercase">
+                <h2 className="text-l font-bold  tracking-wider uppercase">
                   BUILT FOR FLOW
                 </h2>
                 <div className="h-1 bg-[#facc15] my-1" />
@@ -219,11 +315,10 @@ useEffect(() => {
                   <span className="text-[#0867d2] font-bold">•</span>
                   <div>
                     <strong className=" text-base font-semibold  ">
-                      View multiple folders side by side:
+                      Compare folders side-by-side:
                     </strong>{" "}
-                    <span className="font-(family-name:--font-poppins) text-slate-800">
-                      Open 1, 2, or more directories in one adaptive grid, no
-                      clicking back and forth.
+                    <span className="font-(family-name:--font-poppins) text-slate-800 tracking-wider">
+                      Select 2, 3, or 6 folders and inspect them all in one floating grid, no more bouncing back and forth.
                     </span>
                   </div>
                 </li>
@@ -231,11 +326,10 @@ useEffect(() => {
                   <span className=" text-[#0867d2] font-bold">•</span>
                   <div>
                     <strong className=" ">
-                      Inspect without losing your place:
+                      Dig deeper without losing your place:
                     </strong>{" "}
-                    <span className="font-(family-name:--font-poppins) text-slate-800">
-                      Drill into subfolders inside any card with independent
-                      Back/Forward history. Your Explorer window stays untouched.
+                    <span className="font-(family-name:--font-poppins) text-slate-800 tracking-wider">
+                      Click into subfolders right inside the preview with independent Back/Forward history. Your File Explorer stays untouched.
                     </span>
                   </div>
                 </li>
@@ -243,10 +337,10 @@ useEffect(() => {
                   <span className="text-[#0867d2] font-bold">•</span>
                   <div>
                     <strong className="text-base  font-semibold">
-                      Navigate using your keyboard:
+                      Type to jump, zero mouse required:
                     </strong>{" "}
-                    <span className="font-(family-name:--font-poppins) text-slate-800">
-                      Start typing to find a folder, press <code>Tab</code> to switch cards, or right-click to open directly.
+                    <span className="font-(family-name:--font-poppins) text-slate-800 tracking-wider">
+                      Start typing any filename to jump straight to it, switch folders with Tab, and dismiss with Esc.
                     </span>
                   </div>
                 </li>
@@ -256,9 +350,9 @@ useEffect(() => {
                     <strong className="text-base  font-semibold">
                       Copy file paths or names instantly:
                     </strong>{" "}
-                    <span className="font-(family-name:--font-poppins) text-slate-800">
+                    <span className="font-(family-name:--font-poppins) text-slate-800 tracking-wider">
                       Click any file or header to copy its full path, or{" "}
-                      <code className="text-xs font-bold">Shift + Click</code>{" "}
+                      <kbd className="font-(family-name:--font-space-mono) text-xs font-bold bg-slate-100 border-2 border-[#0f172a] px-1.5 py-0.5 rounded">Shift + Click</kbd>{" "}
                       for just the filename.
                     </span>
                   </div>
@@ -266,18 +360,6 @@ useEffect(() => {
               </ul>
             </div>
 
-            {/* Bottom sub-block echoing SYSTEM STACK on parent domain */}
-            <div className="mt-1 ">
-              {/* <div className="inline-block mb-3">
-
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Free to use <span className="text-[#22c55e] text-lg">•</span> Standalone executable <span className="text-[#22c55e] text-lg">•</span> Works completely offline <span className="text-[#22c55e] text-lg">•</span> No background indexing
-                No Background Indexing
-              </p>
-                <div className="h-1 bg-[#22c55e] mt-1" />
-              </div> */}
-              
-            </div>
 
 
 
@@ -340,7 +422,7 @@ useEffect(() => {
         className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4 pb-8"
       >
         {/* 30-Second Setup & Config Card */}
-        <div className="lg:col-span-5 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-7 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div>
             <div className="inline-block mb-4">
               <h2 className="text-sm font-bold tracking-wider uppercase">
@@ -351,22 +433,43 @@ useEffect(() => {
 
             <ol className="list-decimal list-inside space-y-3 font-(family-name:--font-poppins) text-sm text-slate-800">
               <li>
-                Run <strong className="font-mono">Unfoldex.exe</strong> (stays
-                quiet in the background).
+                Run <strong className="font-mono">Unfoldex-Setup-x.x.x.x.exe</strong>.
               </li>
+              <li>
+                Select 'Launch Unfoldex automatically when Windows starts'.
+              </li>
+              <li>
+                Launch Application after installing. (It runs in the background)
+              </li>
+
               <li>
                 Highlight one or more folders in File Explorer and press{" "}
                 <strong className="font-mono">Ctrl + Shift + Space</strong>.
               </li>
-              <li>
-                <strong>Auto-start with Windows (optional):</strong> Create a
-                shortcut to <code className="font-mono">Unfoldex.exe</code>,
-                press <code className="font-mono">Win + R</code>, open{" "}
-                <code className="font-mono">shell:startup</code>, and move the
-                shortcut inside.
-              </li>
             </ol>
+
+
+            <div className="inline-block my-4">
+              <h2 className="text-sm font-bold tracking-wider uppercase">
+                FAQs
+              </h2>
+              <div className="h-1 bg-[#22c55e] mt-1" />
+            </div>
+
+            <dl className="list-decimal list-inside space-y-3 font-(family-name:--font-poppins) text-sm text-slate-800">
+               <dt className="font-semibold"> <h3>1. How is Unfoldex different from QuickLook or Seer?</h3>
+                  
+               </dt>
+               <dd>
+                  Tools like QuickLook and Seer focus on previewing individual files one at a time. Unfoldex is built specifically for folders, letting you highlight several folders at once and inspect all of their contents side-by-side without losing your place.
+               </dd>
+                <dt className="font-semibold"> <h3>2. Does Unfoldex modify or index my files in the background?</h3> </dt>
+                <dd>No. Unfoldex only reads the contents of the folders you explicitly highlight when you press the shortcut. It does not build a background index or modify your files.</dd>
+                <dt className="font-semibold"><h3>3. Does it slow down my PC?</h3></dt>
+                <dd>No. Because Unfoldex is compiled as a native Go executable with an event-driven UI, it uses near-zero CPU while idle in the background.</dd>
+            </dl>
           </div>
+
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -388,7 +491,7 @@ useEffect(() => {
         </div>
 
         {/* Hotkey Reference Card */}
-        <div className="lg:col-span-7 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-6 sm:p-7 overflow-x-auto">
+        <div className="lg:col-span-5 bg-white border-[3px] border-[#0f172a] rounded-2xl shadow-[6px_6px_0px_#0f172a] p-6 sm:p-7 overflow-x-auto">
           <div className="inline-block mb-4">
             <h2 className="text-sm font-bold tracking-wider uppercase">
               HOTKEY REFERENCE
@@ -428,7 +531,7 @@ useEffect(() => {
       {/* Minimal Footer */}
       <footer className="pb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1">
         <span>© 2026 Karan Maurya · Code licensed under <a className="cursor-external hover:font-bold hover:text-black" href="https://github.com/Maurya-Karan/Unfoldex/blob/main/LICENSE">(GPL-3.0-only)</a> </span>
-        <span>Built by Karan Maurya</span>
+        <span>Built by <a className="cursor-external hover:font-bold hover:text-black" href="https://mauryakaran.com">Karan Maurya</a></span>
       </footer>
     </main>
   );
